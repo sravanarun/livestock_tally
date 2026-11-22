@@ -99,14 +99,13 @@
             </div>
             <div class="flex items-center space-x-2">
               <label for="tallyDateSelect" class="text-sm font-semibold text-slate-700">Audit Date:</label>
-              <select id="tallyDateSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 focus:outline-none min-w-[140px]">
+              <select id="tallyDateSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 focus:outline-none min-w-[145px]">
                 <option value="">No snapshots</option>
               </select>
             </div>
-            <span id="tallyMonthStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Live</span>
-            <button id="btnQuickArchiveTally" type="button" class="text-xs font-semibold px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 transition-colors cursor-pointer">
-              🔒 Archive Month
-            </button>
+            <span id="tallyArchivedBadge" class="hidden text-xs px-2.5 py-1 rounded-full font-semibold bg-slate-200 text-slate-700 border border-slate-300">
+              🔒 Archived (Frozen)
+            </span>
           </div>
           <div class="flex items-center space-x-4 text-xs font-medium text-slate-600">
             <label class="inline-flex items-center cursor-pointer">
@@ -237,9 +236,11 @@
             </div>
             <div class="flex items-center space-x-2">
               <label for="salesDateSelect" class="text-sm font-semibold text-slate-700">Sales Date:</label>
-              <select id="salesDateSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 focus:outline-none min-w-[140px]"></select>
+              <select id="salesDateSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 focus:outline-none min-w-[145px]"></select>
             </div>
-            <span id="salesMonthStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Live</span>
+            <span id="salesArchivedBadge" class="hidden text-xs px-2.5 py-1 rounded-full font-semibold bg-slate-200 text-slate-700 border border-slate-300">
+              🔒 Archived (Frozen)
+            </span>
           </div>
 
           <!-- Sub-Tabs Switcher -->
@@ -279,9 +280,11 @@
           </div>
           <div class="flex items-center space-x-2">
             <label for="dsrDateSelect" class="text-sm font-semibold text-slate-700">Report Date:</label>
-            <select id="dsrDateSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-blue-400 focus:outline-none min-w-[140px]"></select>
+            <select id="dsrDateSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-blue-400 focus:outline-none min-w-[145px]"></select>
           </div>
-          <span id="dsrMonthStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Live</span>
+          <span id="dsrArchivedBadge" class="hidden text-xs px-2.5 py-1 rounded-full font-semibold bg-slate-200 text-slate-700 border border-slate-300">
+            🔒 Archived (Frozen)
+          </span>
         </div>
         <div class="flex gap-2">
           <button id="btnEditCcaf" onclick="openDailyEntryModal('ccaf')" type="button" class="text-xs px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded border border-blue-200 transition-colors cursor-pointer">📝 Edit CCAF</button>
@@ -310,13 +313,13 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-base font-bold text-slate-900">Data Upload Workspace</h2>
-            <p class="text-xs text-slate-500">Upload daily live stock reports and monthly transaction dumps. Archived months stay locked & untouched.</p>
+            <p class="text-xs text-slate-500">Upload daily live stock reports and monthly transaction dumps. Files auto-route to their respective month.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <span id="dataCenterMapBadge" class="text-xs px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800">Loading Map...</span>
             <div class="flex items-center gap-2">
-              <label for="dataCenterMonthSelect" class="text-xs font-semibold text-slate-600">Selected Month:</label>
-              <select id="dataCenterMonthSelect" class="text-xs bg-slate-50 border border-slate-300 rounded-md px-2 py-1 font-semibold text-slate-800"></select>
+              <label for="dataCenterMonthSelect" class="text-xs font-semibold text-slate-600">Viewing Month:</label>
+              <select id="dataCenterMonthSelect" class="text-xs bg-slate-50 border border-slate-300 rounded-md px-2.5 py-1 font-semibold text-slate-800"></select>
               <button id="btnArchiveMonth" type="button" class="text-[11px] font-semibold px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 transition-colors cursor-pointer">
                 🔒 Archive Month
               </button>
@@ -324,16 +327,16 @@
           </div>
         </div>
 
-        <!-- Archived Notice Banner -->
-        <div id="dataCenterArchivedBanner" class="hidden rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900">
-          <div class="flex items-center gap-2">
-            <span class="text-base">🔒</span>
+        <!-- Archived Lock Notice -->
+        <div id="dataCenterArchivedBanner" class="hidden bg-slate-100 border border-slate-300 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🔒</span>
             <div>
-              <span class="font-bold" id="archivedBannerTitle">This month is Archived & Frozen.</span>
-              <span class="text-amber-800 ml-1">Historical data, closing stocks, YTD baselines, and mappings are locked. New uploads for active months will still save to their respective months automatically.</span>
+              <p class="text-xs font-bold text-slate-800">This month is Archived &amp; Frozen</p>
+              <p class="text-[11px] text-slate-600">All stock tallies, monthly reports, DSR data, and YTD baselines for this month are locked against accidental uploads or future mapping changes. Uploads for <b>new/active months</b> still work normally.</p>
             </div>
           </div>
-          <button onclick="toggleArchiveForMonth(currentActiveMonth)" type="button" class="text-xs font-semibold px-3 py-1 bg-white hover:bg-amber-100 text-amber-900 rounded-md border border-amber-300 cursor-pointer">
+          <button onclick="document.getElementById('btnArchiveMonth').click()" type="button" class="text-xs font-semibold px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg cursor-pointer">
             🔓 Unlock to Edit
           </button>
         </div>
@@ -363,7 +366,7 @@
                 <span class="text-xs font-bold text-emerald-900">2. Sales Report POS</span>
                 <span class="text-base">🏷</span>
               </div>
-              <p class="text-[11px] text-slate-500">Monthly sales & GRN</p>
+              <p class="text-[11px] text-slate-500">Monthly sales &amp; GRN</p>
             </div>
             <div class="mt-4 flex items-center justify-between">
               <span id="salesStatus" class="text-[10px] text-slate-400">Not Uploaded</span>
@@ -475,7 +478,7 @@
                 <span class="text-xs font-bold text-fuchsia-900">9. Conversion Report</span>
                 <span class="text-base">🔀</span>
               </div>
-              <p class="text-[11px] text-slate-500">Product splitting & conversion</p>
+              <p class="text-[11px] text-slate-500">Product splitting &amp; conversion</p>
             </div>
             <div class="mt-4 flex items-center justify-between">
               <span id="conversionStatus" class="text-[10px] text-slate-400">Not Uploaded</span>
@@ -518,7 +521,7 @@
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
           <h3 class="font-bold text-slate-900 text-base">Current Month RSOs</h3>
-          <p class="text-xs text-slate-500">One name per line. Applied to DSR & Reports.</p>
+          <p id="dsrRsoMonthHint" class="text-xs text-slate-500">One name per line. Applied to DSR &amp; Reports.</p>
         </div>
       </div>
       <div class="p-6">
@@ -536,7 +539,7 @@
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
         <h3 class="font-bold text-slate-900 text-base">Target Working</h3>
-        <p class="text-xs text-slate-500">Set daily store target. Total target is auto-divided by active RSOs.</p>
+        <p id="dsrTargetMonthHint" class="text-xs text-slate-500">Set daily store target. Total target is auto-divided by active RSOs.</p>
         <div class="flex gap-2 mt-3 p-2 bg-blue-50 border border-blue-100 rounded">
           <input type="number" id="tgtWkday" placeholder="Weekday Tgt (e.g. 577820)" class="text-xs px-2 py-1 rounded border border-blue-200 focus:outline-none flex-1">
           <input type="number" id="tgtWkend" placeholder="Weekend Tgt (e.g. 1711000)" class="text-xs px-2 py-1 rounded border border-blue-200 focus:outline-none flex-1">
@@ -559,7 +562,7 @@
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
           <h3 class="font-bold text-slate-900 text-base">Sub 1 Lakh Turns</h3>
-          <p class="text-xs text-slate-500">Assign turn RSO for each day.</p>
+          <p id="dsrTurnMonthHint" class="text-xs text-slate-500">Assign turn RSO for each day.</p>
         </div>
       </div>
       <div class="p-6 overflow-y-auto custom-scrollbar flex-1">
@@ -594,19 +597,13 @@
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
           <h3 class="font-bold text-slate-900 text-base">Manage Uploaded Reports</h3>
-          <p class="text-xs text-slate-500">Review or delete day snapshots and monthly transaction dumps (Archived months are protected)</p>
+          <p class="text-xs text-slate-500">Review, archive, or delete day snapshots and monthly transaction dumps</p>
         </div>
         <button id="btnCloseManage" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold p-1 cursor-pointer">✕</button>
       </div>
-      <div class="flex items-center justify-between border-b border-slate-200 bg-slate-100/70 px-6 pt-2">
-        <div class="flex">
-          <button id="tabBtnDays" type="button" class="pb-2.5 px-4 text-xs font-bold border-b-2 border-amber-500 text-amber-700 cursor-pointer transition-all">Daily Live Stock Snapshots</button>
-          <button id="tabBtnMonths" type="button" class="pb-2.5 px-4 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer transition-all">Monthly Transaction Reports</button>
-        </div>
-        <div id="manageDaysMonthFilterWrap" class="pb-2 flex items-center gap-2">
-          <label for="manageDaysMonthSelect" class="text-[11px] font-semibold text-slate-600">Filter Month:</label>
-          <select id="manageDaysMonthSelect" class="text-xs bg-white border border-slate-300 rounded px-2 py-0.5 font-semibold text-slate-700"></select>
-        </div>
+      <div class="flex border-b border-slate-200 bg-slate-100/70 px-6 pt-2">
+        <button id="tabBtnDays" type="button" class="pb-2.5 px-4 text-xs font-bold border-b-2 border-amber-500 text-amber-700 cursor-pointer transition-all">Daily Live Stock Snapshots</button>
+        <button id="tabBtnMonths" type="button" class="pb-2.5 px-4 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer transition-all">Monthly Transaction Reports</button>
       </div>
       <div class="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-3" id="manageListContainerDays"></div>
       <div class="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-3 hidden" id="manageListContainerMonths"></div>
@@ -619,7 +616,7 @@
 
   <script>
     const DB_NAME = "StoreStockDB";
-    const DB_VERSION = 15; // Preserves existing IndexedDB data without wiping
+    const DB_VERSION = 15; // Preserves existing IndexedDB records automatically (zero data loss)
     let db;
 
     function openDatabase() {
@@ -627,7 +624,7 @@
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const dbInstance = e.target.result;
-          // Non-destructive store creation: never wipes existing user data
+          // Non-destructive store creation so existing tracked data is never wiped
           if (!dbInstance.objectStoreNames.contains("days")) {
             dbInstance.createObjectStore("days", { keyPath: "date" });
           }
@@ -741,19 +738,25 @@
     let activeSalesSubTab = "summary";
     let allDayRecords = [];
     let allMonthRecordsMap = {};
-    let currentActiveMonth = "";
-    let currentMonthData = null;
+    let currentActiveMonth = getTodayMonthKey();
+    let currentMonthData = createEmptyMonthRecord(currentActiveMonth);
     let currentYtdBaseline = null;
     let currentDailyEntryType = "ccaf";
 
     const defaultYtdPrior = { "EARRING": 82.66, "CHAIN": 320.34, "COLOR": 29.41, "STUDDED": 288.81, "RING": 72.14, "WEDDING": 80.13, "BANGLE": 146.74, "COIN": 17.70, "OLD GOLD": 0.00, "STORE": 1037.94 };
+    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function getTodayMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
 
     function createEmptyMonthRecord(monthKey) {
       return {
         month: monthKey,
         isArchived: false,
         archivedAt: null,
-        frozenYtdBaseline: null,
+        archivedYtdBaseline: null,
         receipts: {},
         gep_receipts: {},
         tep_receipts: {},
@@ -764,34 +767,32 @@
         sales_items: {},
         grn: {},
         ghs: {},
-        files: {},
         dsrConfig: { rsos: [], targets: {}, turns: {}, ccaf: {}, np: {} },
         salesRaw: [],
-        ghsRaw: []
+        ghsRaw: [],
+        files: {}
       };
-    }
-
-    function getCurrentCalendarMonthKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     }
 
     function formatMonthLabel(monthKey) {
       if (!monthKey || !monthKey.includes("-")) return monthKey || "";
-      const [y, m] = monthKey.split("-").map(Number);
-      const d = new Date(y, m - 1, 1);
-      if (isNaN(d.getTime())) return monthKey;
-      return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      const [y, m] = monthKey.split("-");
+      const idx = Number(m) - 1;
+      const mName = (idx >= 0 && idx < 12) ? MONTH_NAMES[idx] : m;
+      return `${mName} ${y}`;
     }
 
     function isMonthArchivedSync(monthKey) {
-      return !!(monthKey && allMonthRecordsMap[monthKey] && allMonthRecordsMap[monthKey].isArchived);
+      return !!(allMonthRecordsMap[monthKey] && allMonthRecordsMap[monthKey].isArchived);
     }
 
-    async function isMonthArchived(monthKey) {
-      if (!monthKey) return false;
+    async function ensureNotArchived(monthKey, actionDesc = "modify data") {
       const mRec = await getMonthRecord(monthKey);
-      return !!(mRec && mRec.isArchived);
+      if (mRec && mRec.isArchived) {
+        alert(`🔒 ${formatMonthLabel(monthKey)} (${monthKey}) is ARCHIVED and locked.\n\nYou cannot ${actionDesc} unless you unlock this month first in Data Center or Manage Files.`);
+        return false;
+      }
+      return true;
     }
 
     function getSafeQty(catData) {
@@ -807,6 +808,7 @@
       if (parts.length < 3 || isNaN(parts[0])) return new Date(0);
       return new Date(parts[2], parts[1] - 1, parts[0]);
     }
+    const parseDateStr = parseDateToObj;
 
     function getMonthKey(dateStr) {
       if (!dateStr) return null;
@@ -816,14 +818,13 @@
     }
 
     function getDaysInMonth(monthKey) {
-      if (!monthKey || !monthKey.includes("-")) return [];
       const parts = monthKey.split('-');
       const y = Number(parts[0]);
       const m = Number(parts[1]);
       const days = new Date(y, m, 0).getDate();
       const arr = [];
       for (let i = 1; i <= days; i++) {
-        arr.push(`${String(i).padStart(2,'0')}-${String(m).padStart(2,'0')}-${y}`);
+        arr.push(`${String(i).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`);
       }
       return arr;
     }
@@ -927,114 +928,6 @@
       return counterAggregates;
     }
 
-    // --- AUTOMATIC NON-DESTRUCTIVE MIGRATION ---
-    async function autoMigrateExistingData() {
-      const days = await getAllDayRecords();
-      const months = await getAllMonthRecords();
-      const monthMap = {};
-      months.forEach(m => { monthMap[m.month] = m; });
-
-      // Ensure every existing month record has all required fields without altering existing data
-      for (const m of months) {
-        let changed = false;
-        const defaults = createEmptyMonthRecord(m.month);
-        for (const key of Object.keys(defaults)) {
-          if (m[key] === undefined) {
-            m[key] = defaults[key];
-            changed = true;
-          }
-        }
-        if (changed) await saveMonthRecord(m);
-      }
-
-      // Ensure every month found in daily live stock has a corresponding month record
-      const dayMonths = new Set(days.map(d => getMonthKey(d.date)).filter(Boolean));
-      for (const mKey of dayMonths) {
-        if (!monthMap[mKey]) {
-          const newRec = createEmptyMonthRecord(mKey);
-          await saveMonthRecord(newRec);
-          monthMap[mKey] = newRec;
-        }
-      }
-    }
-
-    // --- ARCHIVE / UNLOCK ENGINE (FREEZES SNAPSHOTS) ---
-    async function toggleArchiveForMonth(monthKey) {
-      if (!monthKey) return;
-      let mRec = (await getMonthRecord(monthKey)) || createEmptyMonthRecord(monthKey);
-      const label = formatMonthLabel(monthKey);
-
-      if (!mRec.isArchived) {
-        const ok = confirm(
-          `Archive & Lock ${label} (${monthKey})?\n\n` +
-          `• All daily stock snapshots, closing stocks, transactions, DSR entries, and YTD baselines for ${label} will be FROZEN.\n` +
-          `• Future mapping changes or report uploads will NOT alter this month.\n` +
-          `• You can unlock it anytime if you ever need to make edits.`
-        );
-        if (!ok) return;
-
-        // Refresh allDayRecords to resolve final closing stocks accurately before freezing
-        allDayRecords = await getAllDayRecords();
-        allDayRecords.sort((a, b) => parseDateToObj(a.date) - parseDateToObj(b.date));
-
-        const nowIso = new Date().toISOString();
-        for (const day of allDayRecords) {
-          if (getMonthKey(day.date) === monthKey) {
-            const resolved = getResolvedDayStock(day.date, true); // resolve live before freezing
-            let openCounters = day.opening && day.opening.counters ? day.opening.counters : null;
-            if (!openCounters && day.opening && day.opening.rawItems) {
-              openCounters = computeAggregatesFromItems(day.opening.rawItems);
-            }
-            day.isArchived = true;
-            day.frozenSnapshot = {
-              archivedAt: nowIso,
-              openingTime: day.opening ? (day.opening.time || "Morning Dump") : "",
-              openingCounters: openCounters ? JSON.parse(JSON.stringify(openCounters)) : null,
-              closingCounters: resolved && resolved.closingCounters ? JSON.parse(JSON.stringify(resolved.closingCounters)) : null,
-              closingType: resolved ? resolved.closingType : "none",
-              closingTimeLabel: resolved ? resolved.closingTimeLabel : ""
-            };
-            await saveDayRecord(day);
-          }
-        }
-
-        // Freeze YTD baseline for this month
-        const ytdRec = await getYtdBaseline(monthKey);
-        mRec.frozenYtdBaseline = ytdRec && ytdRec.baselines
-          ? JSON.parse(JSON.stringify(ytdRec.baselines))
-          : { ...defaultYtdPrior };
-
-        mRec.isArchived = true;
-        mRec.archivedAt = nowIso;
-        await saveMonthRecord(mRec);
-
-        await refreshAllDataAndUI(monthKey);
-        alert(`🔒 ${label} (${monthKey}) is now Archived & Frozen.`);
-      } else {
-        const ok = confirm(
-          `Unlock ${label} (${monthKey}) for editing?\n\n` +
-          `You will be able to upload/modify files and DSR entries for this month. Re-archive it when finished.`
-        );
-        if (!ok) return;
-
-        allDayRecords = await getAllDayRecords();
-        for (const day of allDayRecords) {
-          if (getMonthKey(day.date) === monthKey) {
-            day.isArchived = false;
-            delete day.frozenSnapshot;
-            await saveDayRecord(day);
-          }
-        }
-
-        mRec.isArchived = false;
-        mRec.archivedAt = null;
-        await saveMonthRecord(mRec);
-
-        await refreshAllDataAndUI(monthKey);
-        alert(`🔓 ${label} (${monthKey}) has been Unlocked for editing.`);
-      }
-    }
-
     // --- INITIALIZATION ---
     window.addEventListener("DOMContentLoaded", async () => {
       renderTallyCounterButtons();
@@ -1046,8 +939,7 @@
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
         await openDatabase();
         await loadMappingMaster();
-        await autoMigrateExistingData();
-        await refreshAllDataAndUI();
+        await syncAllDataAndUI(true);
       } catch (err) {
         console.error("Initialization warning:", err);
       }
@@ -1203,13 +1095,119 @@
       if (topBtns.trn) topBtns.trn.onclick = openDsrTurnModal;
     }
 
+    // --- UNIFIED MONTH & DATE SYNC ---
+    async function syncAllDataAndUI(isInitialLoad = false, preferredMonth = null, preferredDate = null) {
+      allDayRecords = await getAllDayRecords();
+      allDayRecords.sort((a, b) => parseDateToObj(a.date) - parseDateToObj(b.date));
+
+      const monthRecords = await getAllMonthRecords();
+      allMonthRecordsMap = {};
+      monthRecords.forEach(r => { allMonthRecordsMap[r.month] = r; });
+
+      // Collect all unique months from both monthly_transactions and daily live stock snapshots
+      const monthSet = new Set();
+      monthRecords.forEach(r => { if (r.month) monthSet.add(r.month); });
+      allDayRecords.forEach(d => {
+        const mk = getMonthKey(d.date);
+        if (mk) monthSet.add(mk);
+      });
+      if (monthSet.size === 0) monthSet.add(getTodayMonthKey());
+
+      const sortedMonths = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+
+      if (preferredMonth && monthSet.has(preferredMonth)) {
+        currentActiveMonth = preferredMonth;
+      } else if (isInitialLoad || !monthSet.has(currentActiveMonth)) {
+        // Default to the latest active (non-archived) month, or latest overall if all are archived
+        const latestActive = sortedMonths.find(m => !isMonthArchivedSync(m));
+        currentActiveMonth = latestActive || sortedMonths[0];
+      }
+
+      currentMonthData = allMonthRecordsMap[currentActiveMonth] || createEmptyMonthRecord(currentActiveMonth);
+      if (!currentMonthData.dsrConfig) currentMonthData.dsrConfig = { rsos: [], targets: {}, turns: {}, ccaf: {}, np: {} };
+
+      // Populate all 4 Month dropdowns (Tally, Sales, DSR, Data Center)
+      const monthDropdownIds = ["tallyMonthSelect", "salesMonthSelect", "dsrMonthSelect", "dataCenterMonthSelect"];
+      monthDropdownIds.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = "";
+        sortedMonths.forEach(mKey => {
+          const opt = document.createElement("option");
+          opt.value = mKey;
+          const archived = isMonthArchivedSync(mKey);
+          opt.textContent = `${formatMonthLabel(mKey)} ${archived ? "🔒 (Archived)" : "(Active)"}`;
+          sel.appendChild(opt);
+        });
+        sel.value = currentActiveMonth;
+      });
+
+      // Update archived badges & Data Center lock banner
+      const isArch = !!currentMonthData.isArchived;
+      ["tallyArchivedBadge", "salesArchivedBadge", "dsrArchivedBadge"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !isArch);
+      });
+      const archBanner = document.getElementById("dataCenterArchivedBanner");
+      if (archBanner) archBanner.classList.toggle("hidden", !isArch);
+
+      const btnArch = document.getElementById("btnArchiveMonth");
+      if (btnArch) {
+        btnArch.textContent = isArch ? "🔓 Unlock Month" : "🔒 Archive Month";
+        btnArch.className = isArch
+          ? "text-[11px] font-semibold px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded border border-amber-300 transition-colors cursor-pointer"
+          : "text-[11px] font-semibold px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 transition-colors cursor-pointer";
+      }
+
+      // Sync YTD Baseline for currentActiveMonth
+      await initYtdBaseline(currentActiveMonth);
+
+      // Populate monthly-filtered Date dropdowns (only dates within currentActiveMonth)
+      const monthDayRecords = allDayRecords.filter(d => getMonthKey(d.date) === currentActiveMonth);
+      const monthSalesDates = Object.keys(currentMonthData.sales || {});
+      const combinedSalesDsrDates = Array.from(new Set([
+        ...monthDayRecords.map(d => d.date),
+        ...monthSalesDates
+      ])).sort((a, b) => parseDateToObj(a) - parseDateToObj(b));
+
+      const syncDateSelect = (selId, dateList, emptyMsg) => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const prev = preferredDate || sel.value;
+        sel.innerHTML = "";
+        if (dateList.length === 0) {
+          sel.innerHTML = `<option value="">${emptyMsg}</option>`;
+        } else {
+          dateList.forEach(dStr => {
+            const opt = document.createElement("option");
+            opt.value = dStr;
+            opt.textContent = dStr;
+            sel.appendChild(opt);
+          });
+          sel.value = (prev && dateList.includes(prev)) ? prev : dateList[dateList.length - 1];
+        }
+      };
+
+      syncDateSelect("tallyDateSelect", monthDayRecords.map(d => d.date), "No snapshots in month");
+      syncDateSelect("salesDateSelect", combinedSalesDsrDates, "No dates in month");
+      syncDateSelect("dsrDateSelect", combinedSalesDsrDates, "No dates in month");
+
+      updateUploadCardsStatus();
+      await renderTallyDashboard();
+      await renderSalesDesk();
+      await renderDsrDesk();
+    }
+
     async function initYtdBaseline(monthKey = currentActiveMonth) {
       try {
-        if (!monthKey) return;
-        currentYtdBaseline = await getYtdBaseline(monthKey);
-        if (!currentYtdBaseline) {
-          currentYtdBaseline = { month: monthKey, baselines: { ...defaultYtdPrior } };
-          await saveYtdBaseline(currentYtdBaseline);
+        const mRec = allMonthRecordsMap[monthKey] || await getMonthRecord(monthKey);
+        if (mRec && mRec.isArchived && mRec.archivedYtdBaseline) {
+          currentYtdBaseline = { month: monthKey, baselines: { ...mRec.archivedYtdBaseline } };
+        } else {
+          currentYtdBaseline = await getYtdBaseline(monthKey);
+          if (!currentYtdBaseline) {
+            currentYtdBaseline = { month: monthKey, baselines: { ...defaultYtdPrior } };
+          }
         }
         const ytdInp = document.getElementById("ytdTargetMonth");
         if (ytdInp) ytdInp.value = monthKey;
@@ -1236,6 +1234,74 @@
         `;
         grid.appendChild(div);
       });
+    }
+
+    // --- ARCHIVE / UNLOCK ENGINE ---
+    async function toggleArchiveForMonth(monthKey) {
+      let mRec = await getMonthRecord(monthKey);
+      if (!mRec) mRec = createEmptyMonthRecord(monthKey);
+
+      if (!mRec.isArchived) {
+        const ok = confirm(
+          `🔒 Archive & Freeze ${formatMonthLabel(monthKey)} (${monthKey})?\n\n` +
+          `• All live stock tallies, monthly reports (GEP, TEP, Sales, etc.), DSR data, and YTD baselines for this month will be frozen.\n` +
+          `• Future file uploads or mapping changes will NOT alter this month.\n` +
+          `• You can unlock it anytime if you ever need to make corrections.`
+        );
+        if (!ok) return;
+
+        // 1. Snapshot YTD baseline onto the archived month so it never drifts
+        const savedYtd = await getYtdBaseline(monthKey);
+        mRec.archivedYtdBaseline = savedYtd ? { ...savedYtd.baselines } : { ...defaultYtdPrior };
+
+        // 2. Freeze all daily live stock snapshots belonging to this month
+        const daysInMonth = allDayRecords.filter(d => getMonthKey(d.date) === monthKey);
+        for (const day of daysInMonth) {
+          const resolved = getResolvedDayStock(day.date);
+          // Materialize opening counters if somehow missing
+          if (day.opening && !day.opening.counters && day.opening.rawItems) {
+            day.opening.counters = computeAggregatesFromItems(day.opening.rawItems);
+          }
+          // Freeze finalized/temporary closing snapshot right onto the day record
+          // (protects the last day of the month even if next month's 1st day is ever modified)
+          if (resolved && resolved.closingCounters) {
+            day.archivedClosing = {
+              counters: JSON.parse(JSON.stringify(resolved.closingCounters)),
+              closingType: resolved.closingType,
+              closingTimeLabel: resolved.closingTimeLabel
+            };
+          }
+          day.isArchived = true;
+          await saveDayRecord(day);
+        }
+
+        mRec.isArchived = true;
+        mRec.archivedAt = new Date().toISOString();
+        await saveMonthRecord(mRec);
+        await syncAllDataAndUI(false, monthKey);
+        renderManageList();
+        alert(`🔒 ${formatMonthLabel(monthKey)} has been ARCHIVED & FROZEN.`);
+      } else {
+        const ok = confirm(
+          `🔓 Unlock ${formatMonthLabel(monthKey)} (${monthKey})?\n\n` +
+          `This will allow new file uploads, DSR edits, and deletions for this month again.`
+        );
+        if (!ok) return;
+
+        const daysInMonth = allDayRecords.filter(d => getMonthKey(d.date) === monthKey);
+        for (const day of daysInMonth) {
+          day.isArchived = false;
+          delete day.archivedClosing;
+          await saveDayRecord(day);
+        }
+
+        mRec.isArchived = false;
+        mRec.archivedAt = null;
+        await saveMonthRecord(mRec);
+        await syncAllDataAndUI(false, monthKey);
+        renderManageList();
+        alert(`🔓 ${formatMonthLabel(monthKey)} is now UNLOCKED for editing.`);
+      }
     }
 
     function parseReportWithHeaderAtRow2(workbook) {
@@ -1268,10 +1334,7 @@
           let fileTime = timeMatch ? timeMatch[1].replace(/[-_]/g, ":") : new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
           const fileMonthKey = getMonthKey(fileDate);
-          if (await isMonthArchived(fileMonthKey)) {
-            alert(`🔒 Upload blocked: ${formatMonthLabel(fileMonthKey)} (${fileMonthKey}) is Archived & Locked.\n\nUnlock the month first if you necessarily need to update ${fileDate}.`);
-            return;
-          }
+          if (!(await ensureNotArchived(fileMonthKey, `upload Live Stock for ${fileDate}`))) return;
 
           const rawItems = rows.map(r => ({
             itemCode: String(r["Item Code"] || "").trim(),
@@ -1293,7 +1356,8 @@
               date: fileDate,
               opening: { time: fileTime, fileName: file.name, counters: counterAggregates, rawItems: rawItems },
               closing: dayRecord ? dayRecord.closing : null,
-              isTemporaryClosing: dayRecord ? dayRecord.isTemporaryClosing : false
+              isTemporaryClosing: dayRecord ? dayRecord.isTemporaryClosing : false,
+              isArchived: false
             };
           } else {
             dayRecord.closing = { time: fileTime, fileName: file.name, counters: counterAggregates, rawItems: rawItems };
@@ -1301,13 +1365,8 @@
           }
 
           await saveDayRecord(dayRecord);
+          await syncAllDataAndUI(false, fileMonthKey, fileDate);
 
-          // Ensure the month exists in monthly_transactions
-          if (fileMonthKey && !(await getMonthRecord(fileMonthKey))) {
-            await saveMonthRecord(createEmptyMonthRecord(fileMonthKey));
-          }
-
-          await refreshAllDataAndUI(fileMonthKey, fileDate);
           const liveSt = document.getElementById("liveStatus");
           if (liveSt) { liveSt.textContent = `Loaded ${fileDate}`; liveSt.className = "text-[10px] text-emerald-600 font-bold"; }
         } catch (err) {
@@ -1436,7 +1495,7 @@
           });
 
           const res = await updateMonthlyData("sales", salesByDate, file.name, { sales_items: salesItemsByDate, grn: grnByDate, salesRaw: rawSales });
-          notifyMonthlyUploadResult("Sales & GRN", res);
+          notifyUploadResult("Sales & GRN", res);
         } catch (err) {
           console.error(err);
           alert("Error parsing Sales Report.");
@@ -1502,7 +1561,7 @@
           }
 
           const res = await updateMonthlyData("ghs", ghsByDate, file.name, { ghsRaw: rawGhs });
-          notifyMonthlyUploadResult("GHS & GGS Schemes", res);
+          notifyUploadResult("GHS & GGS Schemes", res);
         } catch (err) {
           console.error(err);
           alert("Error parsing GHS report: " + err.message);
@@ -1547,7 +1606,7 @@
             receiptsByDate[dateStr]["ALL"].categories[allCatKey] = (receiptsByDate[dateStr]["ALL"].categories[allCatKey] || 0) + qty;
           });
           const res = await updateMonthlyData("receipts", receiptsByDate, file.name);
-          notifyMonthlyUploadResult("Stock Receipts", res);
+          notifyUploadResult("Stock Receipts", res);
         } catch (err) { alert("Error parsing Stock Receipt report."); }
       };
       reader.readAsArrayBuffer(file);
@@ -1614,7 +1673,7 @@
           if (typeKey === "CUTPIECE") subField = "cutpiece_receipts";
 
           const res = await updateMonthlyData(subField, receiptsByDate, file.name);
-          notifyMonthlyUploadResult(`${typeKey} Receipts`, res);
+          notifyUploadResult(`${typeKey} Receipts`, res);
         } catch (err) { alert(`Error parsing ${typeKey} Receipt report: ` + err.message); }
       };
       reader.readAsArrayBuffer(file);
@@ -1655,7 +1714,7 @@
             issuesByDate[dateStr]["ALL"].categories[allCatKey] = (issuesByDate[dateStr]["ALL"].categories[allCatKey] || 0) + qty;
           });
           const res = await updateMonthlyData("issues", issuesByDate, file.name);
-          notifyMonthlyUploadResult("Stock Issues", res);
+          notifyUploadResult("Stock Issues", res);
         } catch (err) { alert("Error parsing Stock Issue report."); }
       };
       reader.readAsArrayBuffer(file);
@@ -1774,7 +1833,7 @@
           });
 
           const res = await updateMonthlyData("conversions", conversionsByDate, file.name);
-          notifyMonthlyUploadResult("Conversions", res);
+          notifyUploadResult("Conversions", res);
         } catch (err) {
           console.error(err);
           alert("Error parsing Conversion report.");
@@ -1783,18 +1842,17 @@
       reader.readAsArrayBuffer(file);
     }
 
-    function notifyMonthlyUploadResult(label, res) {
-      const updated = res.updatedMonths || [];
-      const skipped = res.skippedArchived || [];
-
-      if (updated.length === 0 && skipped.length > 0) {
-        alert(`🔒 No changes saved for ${label}.\n\nAll dates in this file belong to Archived month(s): ${skipped.map(formatMonthLabel).join(", ")}.\nUnlock the month first if you need to modify it.`);
-      } else if (updated.length > 0 && skipped.length > 0) {
-        alert(`Updated ${label} for: ${updated.map(formatMonthLabel).join(", ")}.\n\n🔒 Protected & skipped archived month(s): ${skipped.map(formatMonthLabel).join(", ")}.`);
-      } else if (updated.length > 0) {
-        alert(`Successfully updated ${label} for ${updated.map(formatMonthLabel).join(", ")}!`);
+    function notifyUploadResult(label, res) {
+      if (!res) return;
+      const { updatedMonths, skippedArchived } = res;
+      if (updatedMonths.length === 0 && skippedArchived.length > 0) {
+        alert(`🔒 No changes applied: All dates in this ${label} file belong to ARCHIVED month(s): ${skippedArchived.map(formatMonthLabel).join(", ")}.\n\nUnlock the month if you intentionally want to modify it.`);
+      } else if (updatedMonths.length > 0 && skippedArchived.length > 0) {
+        alert(`✅ Updated ${label} for ${updatedMonths.map(formatMonthLabel).join(", ")}.\n🔒 Protected archived month(s) skipped: ${skippedArchived.map(formatMonthLabel).join(", ")}.`);
+      } else if (updatedMonths.length > 0) {
+        alert(`✅ Successfully updated ${label} for ${updatedMonths.map(formatMonthLabel).join(", ")}!`);
       } else {
-        alert(`No valid records found in ${label} file.`);
+        alert(`No valid dated records found for ${label}.`);
       }
     }
 
@@ -1834,21 +1892,22 @@
          }
       });
 
-      const skippedArchived = [];
-      const updatedMonths = [];
+      let skippedArchived = [];
+      let updatedMonths = [];
 
       for (const mKey of Object.keys(groupedData)) {
          let mRec = await getMonthRecord(mKey);
          if (!mRec) mRec = createEmptyMonthRecord(mKey);
+         
          if (!mRec.dsrConfig) mRec.dsrConfig = { rsos: [], targets: {}, turns: {}, ccaf: {}, np: {} };
          if (!mRec.salesRaw) mRec.salesRaw = [];
          if (!mRec.ghsRaw) mRec.ghsRaw = [];
          if (!mRec.files) mRec.files = {};
 
-         // CRITICAL: Strictly protect archived months
+         // CRITICAL: Protect archived history completely
          if (mRec.isArchived) {
             skippedArchived.push(mKey);
-            continue;
+            continue; 
          }
 
          mRec.files[fieldName] = fileName;
@@ -1880,179 +1939,62 @@
          updatedMonths.push(mKey);
       }
 
-      const targetMonth = updatedMonths.length > 0 ? updatedMonths.sort().reverse()[0] : currentActiveMonth;
-      await refreshAllDataAndUI(targetMonth);
-      return { updatedMonths, skippedArchived };
+      const targetMonth = updatedMonths.length > 0 ? updatedMonths[updatedMonths.length - 1] : currentActiveMonth;
+      await syncAllDataAndUI(false, targetMonth);
+      return { updatedMonths, skippedArchived: [...new Set(skippedArchived)] };
     }
 
     function updateUploadCardsStatus() {
       const mRec = currentMonthData || {};
-      const mLabel = mRec.month ? formatMonthLabel(mRec.month) : "";
       const isArch = !!mRec.isArchived;
+      const hasRec = mRec.receipts && Object.keys(mRec.receipts).length > 0;
+      const hasGepRec = mRec.gep_receipts && Object.keys(mRec.gep_receipts).length > 0;
+      const hasTepRec = mRec.tep_receipts && Object.keys(mRec.tep_receipts).length > 0;
+      const hasCutpieceRec = mRec.cutpiece_receipts && Object.keys(mRec.cutpiece_receipts).length > 0;
+      const hasIss = mRec.issues && Object.keys(mRec.issues).length > 0;
+      const hasSale = mRec.sales && Object.keys(mRec.sales).length > 0;
+      const hasGhs = mRec.ghs && Object.keys(mRec.ghs).length > 0;
+      const hasConv = mRec.conversions && Object.keys(mRec.conversions).length > 0;
 
       const setBadge = (id, has) => {
         const el = document.getElementById(id);
         if (!el) return;
         if (has) {
-          el.textContent = isArch ? `🔒 Frozen (${mLabel})` : `Active (${mLabel})`;
-          el.className = isArch ? "text-[10px] text-amber-700 font-bold" : "text-[10px] text-emerald-600 font-bold";
+          el.textContent = isArch ? `🔒 Frozen (${mRec.month})` : `Active (${mRec.month})`;
+          el.className = isArch ? "text-[10px] text-slate-600 font-bold" : "text-[10px] text-emerald-600 font-bold";
         } else {
-          el.textContent = isArch ? "🔒 Archived (Empty)" : "Not Uploaded";
+          el.textContent = "Not Uploaded";
           el.className = "text-[10px] text-slate-400";
         }
       };
 
-      setBadge("receiptStatus", mRec.receipts && Object.keys(mRec.receipts).length > 0);
-      setBadge("gepReceiptStatus", mRec.gep_receipts && Object.keys(mRec.gep_receipts).length > 0);
-      setBadge("tepReceiptStatus", mRec.tep_receipts && Object.keys(mRec.tep_receipts).length > 0);
-      setBadge("cutpieceReceiptStatus", mRec.cutpiece_receipts && Object.keys(mRec.cutpiece_receipts).length > 0);
-      setBadge("issueStatus", mRec.issues && Object.keys(mRec.issues).length > 0);
-      setBadge("salesStatus", mRec.sales && Object.keys(mRec.sales).length > 0);
-      setBadge("ghsStatus", mRec.ghs && Object.keys(mRec.ghs).length > 0);
-      setBadge("conversionStatus", mRec.conversions && Object.keys(mRec.conversions).length > 0);
+      setBadge("receiptStatus", hasRec);
+      setBadge("gepReceiptStatus", hasGepRec);
+      setBadge("tepReceiptStatus", hasTepRec);
+      setBadge("cutpieceReceiptStatus", hasCutpieceRec);
+      setBadge("issueStatus", hasIss);
+      setBadge("salesStatus", hasSale);
+      setBadge("ghsStatus", hasGhs);
+      setBadge("conversionStatus", hasConv);
     }
 
-    // --- UNIFIED MONTH & DATE REFRESH ENGINE ---
-    async function refreshAllDataAndUI(preferredMonth = null, preferredDate = null) {
-      allDayRecords = await getAllDayRecords();
-      allDayRecords.sort((a, b) => parseDateToObj(a.date) - parseDateToObj(b.date));
-
-      const monthRecords = await getAllMonthRecords();
-      allMonthRecordsMap = {};
-      monthRecords.forEach(r => { allMonthRecordsMap[r.month] = r; });
-
-      // Collect all unique months from both days and monthly_transactions
-      const monthSet = new Set(Object.keys(allMonthRecordsMap));
-      allDayRecords.forEach(d => {
-        const mk = getMonthKey(d.date);
-        if (mk) monthSet.add(mk);
-      });
-      if (monthSet.size === 0) monthSet.add(getCurrentCalendarMonthKey());
-
-      const sortedMonths = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
-
-      // Determine active selected month
-      if (preferredMonth && sortedMonths.includes(preferredMonth)) {
-        currentActiveMonth = preferredMonth;
-      } else if (!currentActiveMonth || !sortedMonths.includes(currentActiveMonth)) {
-        // Default to newest non-archived month, or newest month if all are archived
-        const latestLive = sortedMonths.find(mk => !isMonthArchivedSync(mk));
-        currentActiveMonth = latestLive || sortedMonths[0];
-      }
-
-      currentMonthData = allMonthRecordsMap[currentActiveMonth] || createEmptyMonthRecord(currentActiveMonth);
-      if (!currentMonthData.dsrConfig) currentMonthData.dsrConfig = { rsos: [], targets: {}, turns: {}, ccaf: {}, np: {} };
-
-      // Sync all 4 Month dropdowns
-      const monthSelectIds = ["tallyMonthSelect", "salesMonthSelect", "dsrMonthSelect", "dataCenterMonthSelect"];
-      monthSelectIds.forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = "";
-        sortedMonths.forEach(mk => {
-          const opt = document.createElement("option");
-          const arch = isMonthArchivedSync(mk);
-          opt.value = mk;
-          opt.textContent = `${formatMonthLabel(mk)} ${arch ? "🔒 Archived" : "(Live)"}`;
-          sel.appendChild(opt);
-        });
-        sel.value = currentActiveMonth;
-      });
-
-      // Update archived badges & buttons across all desks
-      const isArch = !!currentMonthData.isArchived;
-      ["tallyMonthStatusBadge", "salesMonthStatusBadge", "dsrMonthStatusBadge"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (isArch) {
-          el.textContent = "🔒 Archived (Locked)";
-          el.className = "text-[11px] px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800 border border-amber-300";
-        } else {
-          el.textContent = "● Live Month";
-          el.className = "text-[11px] px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
-        }
-      });
-
-      const btnArchData = document.getElementById("btnArchiveMonth");
-      if (btnArchData) btnArchData.textContent = isArch ? "🔓 Unlock Month" : "🔒 Archive Month";
-
-      const btnQuickArch = document.getElementById("btnQuickArchiveTally");
-      if (btnQuickArch) {
-        btnQuickArch.textContent = isArch ? "🔓 Unlock Month" : "🔒 Archive Month";
-        btnQuickArch.className = isArch
-          ? "text-xs font-semibold px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg border border-amber-300 transition-colors cursor-pointer"
-          : "text-xs font-semibold px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 transition-colors cursor-pointer";
-      }
-
-      const archBanner = document.getElementById("dataCenterArchivedBanner");
-      const archBannerTitle = document.getElementById("archivedBannerTitle");
-      if (archBanner) archBanner.classList.toggle("hidden", !isArch);
-      if (archBannerTitle) archBannerTitle.textContent = `${formatMonthLabel(currentActiveMonth)} (${currentActiveMonth}) is Archived & Frozen.`;
-
-      // Populate Month-Scoped Date Dropdowns (Strictly filtered to currentActiveMonth)
-      const tallyDates = allDayRecords
-        .filter(r => getMonthKey(r.date) === currentActiveMonth)
-        .map(r => r.date);
-
-      const salesDateSet = new Set(tallyDates);
-      Object.keys(currentMonthData.sales || {}).forEach(d => {
-        if (getMonthKey(d) === currentActiveMonth) salesDateSet.add(d);
-      });
-      const salesAndDsrDates = Array.from(salesDateSet).sort((a, b) => parseDateToObj(a) - parseDateToObj(b));
-
-      const populateDateSelect = (selId, dateList, emptyMsg) => {
-        const sel = document.getElementById(selId);
-        if (!sel) return;
-        const prev = sel.value;
-        sel.innerHTML = "";
-        if (dateList.length === 0) {
-          sel.innerHTML = `<option value="">${emptyMsg}</option>`;
-        } else {
-          dateList.forEach(d => {
-            const opt = document.createElement("option");
-            opt.value = d;
-            opt.textContent = d;
-            sel.appendChild(opt);
-          });
-          if (preferredDate && dateList.includes(preferredDate)) {
-            sel.value = preferredDate;
-          } else if (prev && dateList.includes(prev)) {
-            sel.value = prev;
-          } else {
-            sel.value = dateList[dateList.length - 1];
-          }
-        }
-      };
-
-      populateDateSelect("tallyDateSelect", tallyDates, "No snapshots in month");
-      populateDateSelect("salesDateSelect", salesAndDsrDates, "No dates in month");
-      populateDateSelect("dsrDateSelect", salesAndDsrDates, "No dates in month");
-
-      await initYtdBaseline(currentActiveMonth);
-      updateUploadCardsStatus();
-
-      await renderTallyDashboard();
-      await renderSalesDesk();
-      await renderDsrDesk();
-    }
-
-    function getResolvedDayStock(selectedDate, forceLiveResolve = false) {
+    function getResolvedDayStock(selectedDate) {
       if (!allDayRecords || allDayRecords.length === 0) return null;
       const idx = allDayRecords.findIndex(d => d.date === selectedDate);
       if (idx === -1) return null;
 
       const currentDay = allDayRecords[idx];
-      const mKey = getMonthKey(selectedDate);
+      const monthKey = getMonthKey(selectedDate);
+      const isFrozen = !!(currentDay.isArchived || isMonthArchivedSync(monthKey));
 
-      // If this month is archived and has a frozen snapshot, return frozen data directly
-      if (!forceLiveResolve && isMonthArchivedSync(mKey) && currentDay.frozenSnapshot) {
-        const snap = currentDay.frozenSnapshot;
+      // If this day belongs to an archived month and has a frozen closing snapshot, use it untouched
+      if (isFrozen && currentDay.archivedClosing) {
         return {
           date: currentDay.date,
-          opening: { time: snap.openingTime, counters: snap.openingCounters },
-          closingCounters: snap.closingCounters,
-          closingType: snap.closingType,
-          closingTimeLabel: snap.closingTimeLabel,
+          opening: currentDay.opening,
+          closingCounters: currentDay.archivedClosing.counters,
+          closingType: currentDay.archivedClosing.closingType,
+          closingTimeLabel: currentDay.archivedClosing.closingTimeLabel,
           isFrozen: true
         };
       }
@@ -2085,7 +2027,7 @@
         closingCounters: closingData,
         closingType: closingType,
         closingTimeLabel: closingTimeLabel,
-        isFrozen: false
+        isFrozen: isFrozen
       };
     }
 
@@ -2118,9 +2060,9 @@
       if (!resolved) return resetTallyDashboard();
 
       const monthKey = getMonthKey(selectedDate);
-      const mRec = (await getMonthRecord(monthKey)) || {};
+      const mRec = allMonthRecordsMap[monthKey] || (await getMonthRecord(monthKey)) || {};
 
-      const hasOpening = !!(resolved.opening && resolved.opening.counters);
+      const hasOpening = !!resolved.opening;
       const hasClosing = resolved.closingType !== "none";
 
       const openSubEl = document.getElementById("tallyOpeningDateSub");
@@ -2138,7 +2080,7 @@
           if (closingAccent) closingAccent.className = "absolute top-0 left-0 w-1.5 h-full bg-amber-500";
           if (closingTitle) closingTitle.className = "text-xs font-bold uppercase tracking-wider text-amber-600";
         } else {
-          if (badge) { badge.textContent = resolved.isFrozen ? "Frozen" : "Finalized"; badge.className = "text-[10px] px-1.5 py-0.2 rounded font-semibold bg-emerald-100 text-emerald-800"; }
+          if (badge) { badge.textContent = "Finalized"; badge.className = "text-[10px] px-1.5 py-0.2 rounded font-semibold bg-emerald-100 text-emerald-800"; }
           if (closingAccent) closingAccent.className = "absolute top-0 left-0 w-1.5 h-full bg-emerald-500";
           if (closingTitle) closingTitle.className = "text-xs font-bold uppercase tracking-wider text-emerald-600";
         }
@@ -2165,6 +2107,7 @@
         if (resolved.opening.counters && resolved.opening.counters[currentTallyCounter]) {
           openData = resolved.opening.counters[currentTallyCounter];
         } else if (!resolved.isFrozen && resolved.opening.rawItems) {
+          // Only fallback-recompute on active (non-archived) months; archived months stay strictly frozen
           const fresh = computeAggregatesFromItems(resolved.opening.rawItems);
           if (fresh[currentTallyCounter]) openData = fresh[currentTallyCounter];
         }
@@ -2179,10 +2122,12 @@
       const grnDate = (mRec.grn && mRec.grn[selectedDate] && mRec.grn[selectedDate][currentTallyCounter]) ? mRec.grn[selectedDate][currentTallyCounter] : { qty: 0, categories: {} };
       const issDate = (mRec.issues && mRec.issues[selectedDate] && mRec.issues[selectedDate][currentTallyCounter]) ? mRec.issues[selectedDate][currentTallyCounter] : { qty: 0, categories: {} };
       const saleDate = (mRec.sales && mRec.sales[selectedDate] && mRec.sales[selectedDate][currentTallyCounter]) ? mRec.sales[selectedDate][currentTallyCounter] : { qty: 0, categories: {} };
+      
       const convDate = (mRec.conversions && mRec.conversions[selectedDate] && mRec.conversions[selectedDate][currentTallyCounter]) ? mRec.conversions[selectedDate][currentTallyCounter] : { issQty: 0, recQty: 0, issCats: {}, recCats: {} };
 
       const totalReceiptsMacro = (Number(recDate.qty) || 0) + (Number(convDate.recQty) || 0);
       const totalIssuesMacro = (Number(issDate.qty) || 0) + (Number(convDate.issQty) || 0);
+      
       const netTransactions = totalReceiptsMacro + (Number(grnDate.qty) || 0) - totalIssuesMacro - (Number(saleDate.qty) || 0);
 
       const openQtyEl = document.getElementById("tallyOpenQty");
@@ -2434,7 +2379,7 @@
       if (transEl) transEl.textContent = "0";
       if (diffEl) diffEl.textContent = "0";
       const c = document.getElementById("tallyDetailSectionContainer");
-      if (c) c.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">No live stock snapshots for ${formatMonthLabel(currentActiveMonth)}. Upload a report in Data Center to begin.</div>`;
+      if (c) c.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">No live stock snapshots for ${formatMonthLabel(currentActiveMonth)}. Upload a live stock report in Data Center to begin.</div>`;
     }
 
     async function renderSalesDesk() {
@@ -2444,8 +2389,9 @@
       if (!selectedDate) {
         const sumEl = document.getElementById("salesSummaryContainer");
         const prodEl = document.getElementById("salesProductsContainer");
-        if (sumEl) sumEl.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">No dates recorded for ${formatMonthLabel(currentActiveMonth)}</div>`;
-        if (prodEl) prodEl.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">No dates recorded for ${formatMonthLabel(currentActiveMonth)}</div>`;
+        const msg = `<div class="p-8 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">No dates recorded for ${formatMonthLabel(currentActiveMonth)}</div>`;
+        if (sumEl) sumEl.innerHTML = msg;
+        if (prodEl) prodEl.innerHTML = msg;
         return;
       }
       if (activeSalesSubTab === "summary") await renderSalesSummaryCards(selectedDate);
@@ -2458,17 +2404,16 @@
       container.innerHTML = "";
 
       const monthKey = getMonthKey(selectedDate);
-      const mRec = (await getMonthRecord(monthKey)) || {};
+      const mRec = allMonthRecordsMap[monthKey] || (await getMonthRecord(monthKey)) || {};
       const salesData = mRec.sales || {};
       const ghsData = mRec.ghs || {};
 
-      // Use frozen YTD baseline if archived, otherwise load month-specific baseline
       let baselineMap = defaultYtdPrior;
-      if (mRec.isArchived && mRec.frozenYtdBaseline) {
-        baselineMap = mRec.frozenYtdBaseline;
+      if (mRec.isArchived && mRec.archivedYtdBaseline) {
+        baselineMap = mRec.archivedYtdBaseline;
       } else {
-        const ytdRec = await getYtdBaseline(monthKey);
-        if (ytdRec && ytdRec.baselines) baselineMap = ytdRec.baselines;
+        const savedYtd = await getYtdBaseline(monthKey);
+        if (savedYtd && savedYtd.baselines) baselineMap = savedYtd.baselines;
       }
 
       const selD = parseDateToObj(selectedDate);
@@ -2540,7 +2485,7 @@
       if (!container) return;
       container.innerHTML = "";
       const monthKey = getMonthKey(selectedDate);
-      const mRec = (await getMonthRecord(monthKey)) || {};
+      const mRec = allMonthRecordsMap[monthKey] || (await getMonthRecord(monthKey)) || {};
       const salesItemsByDate = mRec.sales_items || {};
       const dateItems = salesItemsByDate[selectedDate] || {};
       const countersToShow = currentSalesCounter === "ALL" ? coreCounters : [currentSalesCounter];
@@ -2781,21 +2726,26 @@
       if (!selectEl) return;
       const dateStr = selectEl.value;
       const saleRepContainer = document.getElementById("dsrSaleReport");
+      const sub1El = document.getElementById("dsrSub1L");
+      const ccafEl = document.getElementById("dsrCcaf");
+      const pendEl = document.getElementById("dsrPendingScheme");
+
       if (!dateStr) {
         if (saleRepContainer) saleRepContainer.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">No dates recorded for ${formatMonthLabel(currentActiveMonth)}</div>`;
-        document.getElementById("dsrSub1L").innerHTML = "";
-        document.getElementById("dsrCcaf").innerHTML = "";
-        document.getElementById("dsrPendingScheme").innerHTML = "";
+        if (sub1El) sub1El.innerHTML = "";
+        if (ccafEl) ccafEl.innerHTML = "";
+        if (pendEl) pendEl.innerHTML = "";
         return;
       }
 
       const monthKey = getMonthKey(dateStr);
-      const mRec = (await getMonthRecord(monthKey)) || createEmptyMonthRecord(monthKey);
+      const mRec = allMonthRecordsMap[monthKey] || (await getMonthRecord(monthKey)) || createEmptyMonthRecord(monthKey);
       const config = mRec.dsrConfig || { rsos: [], targets: {}, turns: {}, ccaf: {}, np: {} };
 
       saleRepContainer.innerHTML = generateSaleReportTable("MAI STAFFWISE - DAILY DATA", false, dateStr, mRec, config) + 
                                    generateSaleReportTable("MAI STAFFWISE - MTD DATA", true, dateStr, mRec, config);
 
+      // Sub 1 Lakh
       let sub1Html = `<div class="px-4 py-2 bg-slate-800 flex justify-between text-white text-xs font-bold tracking-wider uppercase"><span>SUB 1 LAKH ACHIEVEMENT</span></div>
                       <div class="overflow-x-auto"><table class="w-full text-left text-[11px] whitespace-nowrap"><thead class="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200"><tr><th class="px-3 py-2">SL NO</th><th class="px-3 py-2">RSO NAME</th><th class="px-3 py-2 text-right">SUB 1 LAC QTY</th><th class="px-3 py-2 text-right">TURN DAY BILLS</th><th class="px-3 py-2 text-right">ACHIEVEMENT</th></tr></thead><tbody class="divide-y divide-slate-100">`;
       let sQ=0, sB=0;
@@ -2805,8 +2755,9 @@
          sub1Html += `<tr class="hover:bg-slate-50"><td class="px-3 py-2">${i+1}</td><td class="px-3 py-2 font-bold">${rso}</td><td class="px-3 py-2 text-right">${m.qty}</td><td class="px-3 py-2 text-right">${m.bills}</td><td class="px-3 py-2 text-right font-bold ${(m.ach*100)>=5?'text-emerald-600':''}">${(m.ach * 100).toFixed(0)}%</td></tr>`;
       });
       sub1Html += `<tr class="bg-slate-100 font-extrabold"><td colspan="2" class="px-3 py-2 text-right">TOTAL</td><td class="px-3 py-2 text-right">${sQ}</td><td class="px-3 py-2 text-right">${sB}</td><td class="px-3 py-2 text-right">${sB>0?((sQ/sB)*100).toFixed(0):0}%</td></tr></tbody></table></div>`;
-      document.getElementById("dsrSub1L").innerHTML = sub1Html;
+      sub1El.innerHTML = sub1Html;
 
+      // CCAF
       let ccafHtml = `<div class="px-4 py-2 bg-slate-800 flex justify-between text-white text-xs font-bold tracking-wider uppercase"><span>CCAF ACHIEVEMENT</span></div>
                       <div class="overflow-x-auto"><table class="w-full text-left text-[11px] whitespace-nowrap"><thead class="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200"><tr><th class="px-3 py-2">SL NO</th><th class="px-3 py-2">RSO NAME</th><th class="px-3 py-2 text-right">CSAF DONE</th><th class="px-3 py-2 text-right">BILLS DONE</th><th class="px-3 py-2 text-right">ACHIEVEMENT</th></tr></thead><tbody class="divide-y divide-slate-100">`;
       let cC=0, cB=0;
@@ -2816,8 +2767,9 @@
          ccafHtml += `<tr class="hover:bg-slate-50"><td class="px-3 py-2">${i+1}</td><td class="px-3 py-2 font-bold">${rso}</td><td class="px-3 py-2 text-right">${m.csafDone}</td><td class="px-3 py-2 text-right">${m.billsDone}</td><td class="px-3 py-2 text-right font-bold">${(m.ach * 100).toFixed(0)}%</td></tr>`;
       });
       ccafHtml += `<tr class="bg-slate-100 font-extrabold"><td colspan="2" class="px-3 py-2 text-right">TOTAL</td><td class="px-3 py-2 text-right">${cC}</td><td class="px-3 py-2 text-right">${cB}</td><td class="px-3 py-2 text-right">${cB>0?((cC/cB)*100).toFixed(0):0}%</td></tr></tbody></table></div>`;
-      document.getElementById("dsrCcaf").innerHTML = ccafHtml;
+      ccafEl.innerHTML = ccafHtml;
 
+      // Pending Scheme
       let pendHtml = `<div class="px-4 py-2 bg-slate-800 flex justify-between text-white text-xs font-bold tracking-wider uppercase"><span>PENDING SCHEME PAYMENT</span></div>
                       <div class="overflow-x-auto"><table class="w-full text-left text-[11px] whitespace-nowrap"><thead class="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200"><tr><th class="px-3 py-2">SL NO</th><th class="px-3 py-2">Row Labels (RSO)</th><th class="px-3 py-2 text-right">Total GHSAccounts</th><th class="px-3 py-2 text-right">Sum of Paid</th><th class="px-3 py-2 text-right">Yet to Pay</th><th class="px-3 py-2 text-right">Paid %</th></tr></thead><tbody class="divide-y divide-slate-100">`;
       let pT=0, pP=0, pY=0;
@@ -2827,26 +2779,19 @@
          pendHtml += `<tr class="hover:bg-slate-50"><td class="px-3 py-2">${i+1}</td><td class="px-3 py-2 font-bold">${rso}</td><td class="px-3 py-2 text-right">${m.totalAcc}</td><td class="px-3 py-2 text-right text-blue-600 font-semibold">${m.paid}</td><td class="px-3 py-2 text-right text-rose-600 font-semibold">${m.yetToPay}</td><td class="px-3 py-2 text-right font-bold">${(m.paidPct * 100).toFixed(0)}%</td></tr>`;
       });
       pendHtml += `<tr class="bg-slate-100 font-extrabold"><td colspan="2" class="px-3 py-2 text-right">TOTAL</td><td class="px-3 py-2 text-right">${pT}</td><td class="px-3 py-2 text-right text-blue-700">${pP}</td><td class="px-3 py-2 text-right text-rose-700">${pY}</td><td class="px-3 py-2 text-right">${pT>0?((pP/pT)*100).toFixed(0):0}%</td></tr></tbody></table></div>`;
-      document.getElementById("dsrPendingScheme").innerHTML = pendHtml;
+      pendEl.innerHTML = pendHtml;
     }
 
-    // --- ARCHIVE GUARD FOR EDIT MODALS ---
-    function guardArchivedEdit(monthKey = currentActiveMonth) {
-      if (isMonthArchivedSync(monthKey)) {
-        alert(`🔒 ${formatMonthLabel(monthKey)} (${monthKey}) is Archived & Locked.\n\nUnlock the month first if you need to edit its settings or entries.`);
-        return true;
-      }
-      return false;
-    }
-
-    function openDsrRsoModal() {
-       if (guardArchivedEdit()) return;
+    // --- DSR MODAL HANDLERS (ARCHIVE-PROTECTED) ---
+    async function openDsrRsoModal() {
+       if (!(await ensureNotArchived(currentActiveMonth, "edit RSOs"))) return;
        const m = currentMonthData.dsrConfig || {};
+       document.getElementById("dsrRsoMonthHint").textContent = `Month: ${formatMonthLabel(currentActiveMonth)} — One name per line.`;
        document.getElementById("dsrRsoInput").value = (m.rsos || []).join('\n');
        document.getElementById("dsrRsoModal").classList.remove("hidden");
     }
     async function saveDsrRso() {
-       if (guardArchivedEdit()) return;
+       if (!(await ensureNotArchived(currentActiveMonth, "save RSOs"))) return;
        const lines = document.getElementById("dsrRsoInput").value.split('\n').map(s=>s.trim().toUpperCase()).filter(Boolean);
        currentMonthData.dsrConfig.rsos = lines;
        await saveMonthRecord(currentMonthData);
@@ -2855,8 +2800,9 @@
        await renderDsrDesk();
     }
 
-    function openDsrTargetModal() {
-       if (guardArchivedEdit()) return;
+    async function openDsrTargetModal() {
+       if (!(await ensureNotArchived(currentActiveMonth, "edit targets"))) return;
+       document.getElementById("dsrTargetMonthHint").textContent = `Month: ${formatMonthLabel(currentActiveMonth)} — Total target is auto-divided by active RSOs.`;
        const days = getDaysInMonth(currentActiveMonth);
        let html = '';
        days.forEach(d => {
@@ -2879,7 +2825,7 @@
        });
     }
     async function saveDsrTargets() {
-       if (guardArchivedEdit()) return;
+       if (!(await ensureNotArchived(currentActiveMonth, "save targets"))) return;
        getDaysInMonth(currentActiveMonth).forEach(d => {
            const inp = document.getElementById(`tgt_${d}`);
            if (inp) currentMonthData.dsrConfig.targets[d] = Number(inp.value) || 0;
@@ -2890,8 +2836,9 @@
        await renderDsrDesk();
     }
 
-    function openDsrTurnModal() {
-       if (guardArchivedEdit()) return;
+    async function openDsrTurnModal() {
+       if (!(await ensureNotArchived(currentActiveMonth, "edit Sub 1L turns"))) return;
+       document.getElementById("dsrTurnMonthHint").textContent = `Month: ${formatMonthLabel(currentActiveMonth)} — Assign turn RSO for each day.`;
        const days = getDaysInMonth(currentActiveMonth);
        const rsos = currentMonthData.dsrConfig.rsos || [];
        let html = '';
@@ -2905,7 +2852,7 @@
        document.getElementById("dsrTurnModal").classList.remove("hidden");
     }
     async function saveDsrTurns() {
-       if (guardArchivedEdit()) return;
+       if (!(await ensureNotArchived(currentActiveMonth, "save Sub 1L turns"))) return;
        getDaysInMonth(currentActiveMonth).forEach(d => {
            const inp = document.getElementById(`trn_${d}`);
            if (inp) currentMonthData.dsrConfig.turns[d] = inp.value;
@@ -2916,15 +2863,16 @@
        await renderDsrDesk();
     }
 
-    function openDailyEntryModal(type) {
-       if (guardArchivedEdit()) return;
+    async function openDailyEntryModal(type) {
        currentDailyEntryType = type;
        const selectEl = document.getElementById("dsrDateSelect");
        if (!selectEl) return;
        const dateStr = selectEl.value;
        if (!dateStr) return alert("Please select a date first.");
+       const mKey = getMonthKey(dateStr);
+       if (!(await ensureNotArchived(mKey, `edit ${type.toUpperCase()} for ${dateStr}`))) return;
+
        document.getElementById("dsrDailyEntryTitle").textContent = `Edit ${type.toUpperCase()} for ${dateStr}`;
-       
        const rsos = currentMonthData.dsrConfig.rsos || [];
        let html = '';
        rsos.forEach(rso => {
@@ -2936,12 +2884,360 @@
        document.getElementById("dsrDailyEntryModal").classList.remove("hidden");
     }
     async function saveDailyEntry() {
-       if (guardArchivedEdit()) return;
        const type = currentDailyEntryType;
        const dateStr = document.getElementById("dsrDateSelect").value;
+       const mKey = getMonthKey(dateStr);
+       if (!(await ensureNotArchived(mKey, `save ${type.toUpperCase()}`))) return;
+
        if (!currentMonthData.dsrConfig[type]) currentMonthData.dsrConfig[type] = {};
        if (!currentMonthData.dsrConfig[type][dateStr]) currentMonthData.dsrConfig[type][dateStr] = {};
        
        (currentMonthData.dsrConfig.rsos || []).forEach(rso => {
            const inp = document.getElementById(`daily_${rso}`);
-           if (inp)
+           if (inp) currentMonthData.dsrConfig[type][dateStr][rso] = Number(inp.value) || 0;
+       });
+       await saveMonthRecord(currentMonthData);
+       allMonthRecordsMap[currentActiveMonth] = currentMonthData;
+       document.getElementById("dsrDailyEntryModal").classList.add("hidden");
+       await renderDsrDesk();
+    }
+
+    // --- Excel Copy Handlers ---
+    window.copyTableToExcel = async function(tableId) {
+      const table = document.getElementById(tableId);
+      if (!table) return alert("Table not found.");
+      let tsvText = "";
+      let htmlTable = `<table border="1">`;
+      Array.from(table.querySelectorAll("tr")).forEach(r => {
+        htmlTable += "<tr>";
+        const rowCells = Array.from(r.querySelectorAll("th, td")).map(c => c.textContent.trim().replace(/\s+/g, ' '));
+        tsvText += rowCells.join("\t") + "\r\n";
+        rowCells.forEach(cellText => { htmlTable += `<td>${cellText}</td>`; });
+        htmlTable += "</tr>";
+      });
+      htmlTable += "</table>";
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({ "text/plain": new Blob([tsvText], { type: "text/plain" }), "text/html": new Blob([htmlTable], { type: "text/html" }) })
+          ]);
+        } else await navigator.clipboard.writeText(tsvText);
+        alert("Copied table to clipboard! Press Ctrl + V directly inside Microsoft Excel.");
+      } catch (err) {
+        navigator.clipboard.writeText(tsvText).then(() => alert("Copied table as tab-separated values for Excel!"));
+      }
+    };
+
+    function renderManageList() {
+      renderManageDaysList();
+      renderManageMonthsList();
+    }
+
+    function renderManageDaysList() {
+      const container = document.getElementById("manageListContainerDays");
+      if (!container) return;
+      container.innerHTML = "";
+      if (!allDayRecords || allDayRecords.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No live stock snapshots uploaded yet.</div>`;
+        return;
+      }
+      [...allDayRecords].reverse().forEach(day => {
+        const mKey = getMonthKey(day.date);
+        const isArch = !!(day.isArchived || isMonthArchivedSync(mKey));
+        const item = document.createElement("div");
+        item.className = `border rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs ${isArch ? 'border-slate-300 bg-slate-50/70' : 'border-slate-200 bg-white'}`;
+        const resolved = getResolvedDayStock(day.date);
+        const hasOpening = !!day.opening;
+        const hasClosing = resolved && resolved.closingType !== "none";
+        const openTime = (day.opening && day.opening.time) ? day.opening.time : 'Morning Dump';
+        const openFile = (day.opening && day.opening.fileName) ? `(${day.opening.fileName})` : '';
+
+        item.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-slate-900 text-sm">${day.date}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${hasClosing ? (resolved.closingType === 'temporary' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') : 'bg-blue-100 text-blue-800'}">
+                ${hasClosing ? (resolved.closingType === 'temporary' ? 'Temporary Closing' : 'Closed & Finalized') : 'Opening Only'}
+              </span>
+              ${isArch ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-slate-200 text-slate-700">🔒 Archived</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-500 space-y-0.5">
+              <p>🌅 Opening: <span class="text-slate-700">${hasOpening ? `${openTime} ${openFile}` : 'None'}</span></p>
+              <p>🌙 Closing: <span class="text-slate-700">${hasClosing ? resolved.closingTimeLabel : (resolved ? resolved.closingTimeLabel : 'Pending')}</span></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-end md:self-center">
+            ${isArch
+              ? `<span class="text-[11px] font-semibold text-slate-400 italic">Locked</span>`
+              : `${day.closing ? `<button onclick="handleClearClosing('${day.date}')" type="button" class="text-xs font-semibold px-2.5 py-1.5 bg-slate-100 hover:bg-amber-50 text-amber-700 hover:text-amber-800 rounded-lg border border-slate-200 transition-colors cursor-pointer">Clear Closing</button>` : ''}
+                 <button onclick="handleDeleteDay('${day.date}')" type="button" class="text-xs font-semibold px-2.5 py-1.5 bg-slate-100 hover:bg-rose-50 text-rose-600 hover:text-rose-700 rounded-lg border border-slate-200 transition-colors cursor-pointer">Delete Day</button>`
+            }
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    async function renderManageMonthsList() {
+      const container = document.getElementById("manageListContainerMonths");
+      if (!container) return;
+      container.innerHTML = "";
+      const records = await getAllMonthRecords();
+      if (!records || records.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No monthly transaction reports uploaded yet.</div>`;
+        return;
+      }
+      records.sort((a,b) => b.month.localeCompare(a.month));
+      records.forEach(m => {
+        const isArch = !!m.isArchived;
+        const item = document.createElement("div");
+        item.className = `border rounded-xl p-4 flex flex-col gap-3 shadow-xs ${isArch ? 'border-slate-300 bg-slate-50/70' : 'border-slate-200 bg-white'}`;
+        const hasRec = m.receipts && Object.keys(m.receipts).length > 0;
+        const hasGepRec = m.gep_receipts && Object.keys(m.gep_receipts).length > 0;
+        const hasTepRec = m.tep_receipts && Object.keys(m.tep_receipts).length > 0;
+        const hasCutpieceRec = m.cutpiece_receipts && Object.keys(m.cutpiece_receipts).length > 0;
+        const hasIss = m.issues && Object.keys(m.issues).length > 0;
+        const hasSale = m.sales && Object.keys(m.sales).length > 0;
+        const hasGhs = m.ghs && Object.keys(m.ghs).length > 0;
+        const hasConv = m.conversions && Object.keys(m.conversions).length > 0;
+
+        const subBtn = (has, subKey) => {
+          if (!has) return '<span class="text-slate-400">—</span>';
+          if (isArch) return '<span class="text-slate-500 font-semibold">🔒 Locked</span>';
+          return `<button onclick="handleDeleteMonthSubReport('${m.month}', '${subKey}')" class="font-bold text-rose-600 hover:underline cursor-pointer">Delete</button>`;
+        };
+
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-900 text-sm">${formatMonthLabel(m.month)} (${m.month})</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${isArch ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-800'}">${isArch ? '🔒 Archived' : 'Active Month'}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleArchiveForMonth('${m.month}')" type="button" class="text-xs font-semibold px-2.5 py-1 rounded border transition-colors cursor-pointer ${isArch ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'}">
+                ${isArch ? '🔓 Unlock' : '🔒 Archive'}
+              </button>
+              ${!isArch ? `<button onclick="handleDeleteEntireMonth('${m.month}')" type="button" class="text-xs font-semibold px-2 py-1 text-rose-600 hover:bg-rose-50 rounded border border-rose-200 cursor-pointer">Delete Month</button>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 pt-1 text-[11px]">
+            <div class="p-2 rounded-lg border ${hasRec ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-blue-900">STM Receipt</span><div class="mt-2 text-right">${subBtn(hasRec, 'receipts')}</div></div>
+            <div class="p-2 rounded-lg border ${hasGepRec ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-amber-900">GEP Receipt</span><div class="mt-2 text-right">${subBtn(hasGepRec, 'gep_receipts')}</div></div>
+            <div class="p-2 rounded-lg border ${hasTepRec ? 'border-indigo-200 bg-indigo-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-indigo-900">TEP Receipt</span><div class="mt-2 text-right">${subBtn(hasTepRec, 'tep_receipts')}</div></div>
+            <div class="p-2 rounded-lg border ${hasCutpieceRec ? 'border-cyan-200 bg-cyan-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-cyan-900">Cutpiece Rec.</span><div class="mt-2 text-right">${subBtn(hasCutpieceRec, 'cutpiece_receipts')}</div></div>
+            <div class="p-2 rounded-lg border ${hasIss ? 'border-purple-200 bg-purple-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-purple-900">Issues</span><div class="mt-2 text-right">${subBtn(hasIss, 'issues')}</div></div>
+            <div class="p-2 rounded-lg border ${hasSale ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-emerald-900">Sales POS</span><div class="mt-2 text-right">${subBtn(hasSale, 'sales')}</div></div>
+            <div class="p-2 rounded-lg border ${hasGhs ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-rose-900">GHS Scheme</span><div class="mt-2 text-right">${subBtn(hasGhs, 'ghs')}</div></div>
+            <div class="p-2 rounded-lg border ${hasConv ? 'border-fuchsia-200 bg-fuchsia-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between"><span class="font-bold text-fuchsia-900">Conversions</span><div class="mt-2 text-right">${subBtn(hasConv, 'conversions')}</div></div>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    window.handleClearClosing = async function(dateStr) {
+      if (!(await ensureNotArchived(getMonthKey(dateStr), `clear closing for ${dateStr}`))) return;
+      if (!confirm(`Remove temporary closing for ${dateStr}?`)) return;
+      const rec = await getDayRecord(dateStr);
+      if (rec) { rec.closing = null; rec.isTemporaryClosing = false; await saveDayRecord(rec); await syncAllDataAndUI(false, currentActiveMonth, dateStr); renderManageList(); }
+    };
+    window.handleDeleteDay = async function(dateStr) {
+      if (!(await ensureNotArchived(getMonthKey(dateStr), `delete snapshot for ${dateStr}`))) return;
+      if (!confirm(`Delete live stock snapshot for ${dateStr}?`)) return;
+      await deleteDayRecord(dateStr); await syncAllDataAndUI(false, currentActiveMonth); renderManageList();
+    };
+    window.handleDeleteMonthSubReport = async function(monthStr, subKey) {
+      if (!(await ensureNotArchived(monthStr, `delete ${subKey}`))) return;
+      if (!confirm(`Delete ${subKey.toUpperCase()} data for ${monthStr}? You can upload it again immediately.`)) return;
+      const mRec = await getMonthRecord(monthStr);
+      if (mRec) {
+        if (subKey === "sales") { mRec.sales = {}; mRec.sales_items = {}; mRec.grn = {}; mRec.salesRaw = []; } 
+        else if (subKey === "ghs") { mRec.ghs = {}; mRec.ghsRaw = []; }
+        else mRec[subKey] = {};
+        if (mRec.files) delete mRec.files[subKey];
+        await saveMonthRecord(mRec); await syncAllDataAndUI(false, currentActiveMonth); renderManageList();
+      }
+    };
+    window.handleDeleteEntireMonth = async function(monthStr) {
+      if (!(await ensureNotArchived(monthStr, `delete month ${monthStr}`))) return;
+      if (!confirm(`Delete all transaction reports for ${monthStr}?`)) return;
+      await deleteMonthRecord(monthStr); await syncAllDataAndUI(false); renderManageList();
+    };
+
+    function setupEventListeners() {
+      const tabBtnDays = document.getElementById("tabBtnDays");
+      const tabBtnMonths = document.getElementById("tabBtnMonths");
+      const containerDays = document.getElementById("manageListContainerDays");
+      const containerMonths = document.getElementById("manageListContainerMonths");
+
+      if (tabBtnDays && tabBtnMonths) {
+        tabBtnDays.onclick = () => {
+          tabBtnDays.className = "pb-2.5 px-4 text-xs font-bold border-b-2 border-amber-500 text-amber-700 cursor-pointer transition-all";
+          tabBtnMonths.className = "pb-2.5 px-4 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer transition-all";
+          if (containerDays) containerDays.classList.remove("hidden");
+          if (containerMonths) containerMonths.classList.add("hidden");
+        };
+        tabBtnMonths.onclick = () => {
+          tabBtnMonths.className = "pb-2.5 px-4 text-xs font-bold border-b-2 border-amber-500 text-amber-700 cursor-pointer transition-all";
+          tabBtnDays.className = "pb-2.5 px-4 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer transition-all";
+          if (containerMonths) containerMonths.classList.remove("hidden");
+          if (containerDays) containerDays.classList.add("hidden");
+          renderManageMonthsList();
+        };
+      }
+
+      const bindDrop = (dropId, fileId, handler) => {
+        const drop = document.getElementById(dropId);
+        const file = document.getElementById(fileId);
+        if (!drop || !file) return;
+        file.onchange = (e) => {
+          if (e.target.files.length > 0) {
+            handler(e.target.files[0]);
+            e.target.value = ""; // Allow re-uploading same file cleanly
+          }
+        };
+        drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("border-amber-500", "bg-amber-100/50"); };
+        drop.ondragleave = () => { drop.classList.remove("border-amber-500", "bg-amber-100/50"); };
+        drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("border-amber-500", "bg-amber-100/50"); if (e.dataTransfer.files.length > 0) handler(e.dataTransfer.files[0]); };
+      };
+
+      bindDrop("dropAreaLive", "fileLive", processLiveStockFile);
+      bindDrop("dropAreaSales", "fileSales", processSalesFile);
+      bindDrop("dropAreaReceipt", "fileReceipt", processReceiptFile);
+      bindDrop("dropAreaIssue", "fileIssue", processIssueFile);
+      bindDrop("dropAreaGepReceipt", "fileGepReceipt", (f) => processGepOrTepReceiptFile(f, "GEP"));
+      bindDrop("dropAreaTepReceipt", "fileTepReceipt", (f) => processGepOrTepReceiptFile(f, "TEP"));
+      bindDrop("dropAreaGhs", "fileGhs", processGhsFile);
+      bindDrop("dropAreaCutpieceReceipt", "fileCutpieceReceipt", (f) => processGepOrTepReceiptFile(f, "CUTPIECE"));
+      bindDrop("dropAreaConversion", "fileConversion", processConversionFile);
+
+      // Sync Month Dropdowns across all 4 desks
+      ["tallyMonthSelect", "salesMonthSelect", "dsrMonthSelect", "dataCenterMonthSelect"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.onchange = async (e) => {
+            await syncAllDataAndUI(false, e.target.value);
+          };
+        }
+      });
+
+      // Sync Date Dropdowns across Tally, Sales, DSR
+      const selTally = document.getElementById("tallyDateSelect");
+      const selSales = document.getElementById("salesDateSelect");
+      const selDsr = document.getElementById("dsrDateSelect");
+      const syncRenderAll = async (val) => {
+          if (selTally && Array.from(selTally.options).some(o => o.value === val)) selTally.value = val;
+          if (selSales && Array.from(selSales.options).some(o => o.value === val)) selSales.value = val;
+          if (selDsr && Array.from(selDsr.options).some(o => o.value === val)) selDsr.value = val;
+          await renderTallyDashboard(); 
+          await renderSalesDesk(); 
+          await renderDsrDesk();
+      };
+      if (selTally) selTally.onchange = (e) => syncRenderAll(e.target.value);
+      if (selSales) selSales.onchange = (e) => syncRenderAll(e.target.value);
+      if (selDsr) selDsr.onchange = (e) => syncRenderAll(e.target.value);
+
+      const chkGross = document.getElementById("chkGrossWeight");
+      const chkPre = document.getElementById("chkPreTax");
+      if (chkGross) chkGross.onchange = renderTallyDashboard;
+      if (chkPre) chkPre.onchange = renderTallyDashboard;
+
+      const btnArchive = document.getElementById("btnArchiveMonth");
+      if (btnArchive) {
+        btnArchive.onclick = async () => {
+          await toggleArchiveForMonth(currentActiveMonth);
+        };
+      }
+
+      const btnOpenManage = document.getElementById("btnOpenManage");
+      const btnCloseManage = document.getElementById("btnCloseManage");
+      const manageModal = document.getElementById("manageModal");
+      if (btnOpenManage) btnOpenManage.onclick = () => { renderManageList(); if (manageModal) manageModal.classList.remove("hidden"); };
+      if (btnCloseManage) btnCloseManage.onclick = () => { if (manageModal) manageModal.classList.add("hidden"); };
+
+      const btnOpenYtd = document.getElementById("btnOpenYtdModal");
+      const btnCloseYtd = document.getElementById("btnCloseYtdModal");
+      const ytdModal = document.getElementById("ytdModal");
+      if (btnOpenYtd) {
+        btnOpenYtd.onclick = async () => {
+          if (!(await ensureNotArchived(currentActiveMonth, "edit YTD baseline"))) return;
+          await initYtdBaseline(currentActiveMonth);
+          if (ytdModal) ytdModal.classList.remove("hidden");
+        };
+      }
+      if (btnCloseYtd) btnCloseYtd.onclick = () => { if (ytdModal) ytdModal.classList.add("hidden"); };
+
+      const btnSaveYtd = document.getElementById("btnSaveYtdBaseline");
+      if (btnSaveYtd) {
+        btnSaveYtd.onclick = async () => {
+          const ytdInp = document.getElementById("ytdTargetMonth");
+          const targetMonth = (ytdInp ? ytdInp.value.trim() : "") || currentActiveMonth;
+          if (!(await ensureNotArchived(targetMonth, "update YTD baseline"))) return;
+          const inputs = document.querySelectorAll("[data-ytd-key]");
+          const baselines = {};
+          inputs.forEach(inp => { baselines[inp.getAttribute("data-ytd-key")] = Number(inp.value) || 0; });
+          currentYtdBaseline = { month: targetMonth, baselines: baselines };
+          await saveYtdBaseline(currentYtdBaseline);
+          if (ytdModal) ytdModal.classList.add("hidden");
+          await renderSalesDesk();
+          alert(`Successfully saved YTD baseline for ${targetMonth}!`);
+        };
+      }
+
+      const btnClearAll = document.getElementById("btnClearAll");
+      if (btnClearAll) {
+        btnClearAll.onclick = async () => {
+          if (confirm("WARNING: This will permanently wipe all uploaded live stock and transaction reports (including archived months) from this browser. Proceed?")) {
+            await clearAllData();
+            await syncAllDataAndUI(true);
+            renderManageList();
+            if (manageModal) manageModal.classList.add("hidden");
+            alert("All historical records cleared.");
+          }
+        };
+      }
+
+      const btnBackup = document.getElementById("btnBackup");
+      if (btnBackup) {
+        btnBackup.onclick = async () => {
+          const days = await getAllDayRecords();
+          const months = await getAllMonthRecords();
+          const ytds = await getAllYtdBaselines();
+          if (days.length === 0 && months.length === 0) return alert("No history to backup.");
+          const exportData = { days, months, ytds, ytd: currentYtdBaseline, exportDate: new Date().toISOString() };
+          const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+          const dl = document.createElement("a");
+          dl.setAttribute("href", dataStr);
+          dl.setAttribute("download", `store_suite_backup_${new Date().toISOString().slice(0, 10)}.json`);
+          document.body.appendChild(dl); dl.click(); dl.remove();
+        };
+      }
+
+      const restoreInput = document.getElementById("restoreInput");
+      if (restoreInput) {
+        restoreInput.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (evt) => {
+            try {
+              const parsed = JSON.parse(evt.target.result);
+              if (parsed.days) for (const item of parsed.days) await saveDayRecord(item);
+              if (parsed.months) for (const m of parsed.months) await saveMonthRecord(m);
+              if (Array.isArray(parsed.ytds)) {
+                for (const y of parsed.ytds) await saveYtdBaseline(y);
+              } else if (parsed.ytd) {
+                await saveYtdBaseline(parsed.ytd);
+              }
+              await syncAllDataAndUI(true);
+              alert("Backup restored successfully!");
+            } catch (err) { alert("Failed to restore backup: " + err.message); }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        };
+      }
+    }
+  </script>
+</body>
+</html>
