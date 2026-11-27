@@ -1258,12 +1258,9 @@
         const daysInMonth = allDayRecords.filter(d => getMonthKey(d.date) === monthKey);
         for (const day of daysInMonth) {
           const resolved = getResolvedDayStock(day.date);
-          // Materialize opening counters if somehow missing
           if (day.opening && !day.opening.counters && day.opening.rawItems) {
             day.opening.counters = computeAggregatesFromItems(day.opening.rawItems);
           }
-          // Freeze finalized/temporary closing snapshot right onto the day record
-          // (protects the last day of the month even if next month's 1st day is ever modified)
           if (resolved && resolved.closingCounters) {
             day.archivedClosing = {
               counters: JSON.parse(JSON.stringify(resolved.closingCounters)),
@@ -1648,7 +1645,12 @@
             const dateStr = normalizeDate(r["DATE"] || r["Doc Date"] || r["Cut PC tep DATE"] || r["BILLED DATE"]);
             if (!dateStr) return;
             
-            const qty = Number(r["QUANTITY"] || r["Quantity"] || 1);
+            // Case-insensitive Qty / Quantity lookup (fixes Qty vs QUANTITY mismatch)
+            const qtyKey = Object.keys(r).find(k => {
+              const clean = k.trim().toLowerCase();
+              return clean === "qty" || clean === "quantity";
+            });
+            const qty = qtyKey && r[qtyKey] !== undefined && r[qtyKey] !== "" ? Number(r[qtyKey]) : 1;
             
             if (!receiptsByDate[dateStr]) receiptsByDate[dateStr] = {};
             if (!receiptsByDate[dateStr][counterKey]) receiptsByDate[dateStr][counterKey] = { qty: 0, categories: {} };
@@ -2107,7 +2109,6 @@
         if (resolved.opening.counters && resolved.opening.counters[currentTallyCounter]) {
           openData = resolved.opening.counters[currentTallyCounter];
         } else if (!resolved.isFrozen && resolved.opening.rawItems) {
-          // Only fallback-recompute on active (non-archived) months; archived months stay strictly frozen
           const fresh = computeAggregatesFromItems(resolved.opening.rawItems);
           if (fresh[currentTallyCounter]) openData = fresh[currentTallyCounter];
         }
@@ -3093,7 +3094,7 @@
         file.onchange = (e) => {
           if (e.target.files.length > 0) {
             handler(e.target.files[0]);
-            e.target.value = ""; // Allow re-uploading same file cleanly
+            e.target.value = "";
           }
         };
         drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("border-amber-500", "bg-amber-100/50"); };
