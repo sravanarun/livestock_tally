@@ -1104,9 +1104,8 @@
       allMonthRecordsMap = {};
       monthRecords.forEach(r => { allMonthRecordsMap[r.month] = r; });
 
-      // Collect all unique months from both monthly_transactions and daily live stock snapshots
+      // Only include months that have at least one Live Stock snapshot (ignores ghost months from historical GHS enrolments)
       const monthSet = new Set();
-      monthRecords.forEach(r => { if (r.month) monthSet.add(r.month); });
       allDayRecords.forEach(d => {
         const mk = getMonthKey(d.date);
         if (mk) monthSet.add(mk);
@@ -1897,7 +1896,13 @@
       let skippedArchived = [];
       let updatedMonths = [];
 
+      const snapshotMonths = new Set((await getAllDayRecords()).map(d => getMonthKey(d.date)).filter(Boolean));
+
       for (const mKey of Object.keys(groupedData)) {
+         // Skip months that have no Live Stock snapshots when uploading GHS reports
+         if (fieldName === "ghs" && snapshotMonths.size > 0 && !snapshotMonths.has(mKey)) {
+            continue;
+         }
          let mRec = await getMonthRecord(mKey);
          if (!mRec) mRec = createEmptyMonthRecord(mKey);
          
@@ -2407,6 +2412,7 @@
       const monthKey = getMonthKey(selectedDate);
       const mRec = allMonthRecordsMap[monthKey] || (await getMonthRecord(monthKey)) || {};
       const salesData = mRec.sales || {};
+      const grnData = mRec.grn || {};
       const ghsData = mRec.ghs || {};
 
       let baselineMap = defaultYtdPrior;
@@ -2418,17 +2424,20 @@
       }
 
       const selD = parseDateToObj(selectedDate);
-      const mtdDates = Object.keys(salesData).filter(dStr => {
+      const allSalesDates = Array.from(new Set([...Object.keys(salesData), ...Object.keys(grnData)]));
+      const mtdDates = allSalesDates.filter(dStr => {
         const d = parseDateToObj(dStr);
         return d.getMonth() === selD.getMonth() && d.getFullYear() === selD.getFullYear() && d <= selD;
       });
 
       function getMetricsForCounter(cnt) {
-        const dayItem = (salesData[selectedDate] && salesData[selectedDate][cnt]) ? salesData[selectedDate][cnt] : { value: 0 };
-        const dayLakhs = (dayItem.value || 0) / 100000;
+        const daySaleVal = (salesData[selectedDate] && salesData[selectedDate][cnt]) ? Number(salesData[selectedDate][cnt].value) || 0 : 0;
+        const dayGrnVal = (grnData[selectedDate] && grnData[selectedDate][cnt]) ? Number(grnData[selectedDate][cnt].value) || 0 : 0;
+        const dayLakhs = (daySaleVal - dayGrnVal) / 100000;
         let mtdVal = 0;
         mtdDates.forEach(dStr => {
           if (salesData[dStr] && salesData[dStr][cnt]) mtdVal += Number(salesData[dStr][cnt].value) || 0;
+          if (grnData[dStr] && grnData[dStr][cnt]) mtdVal -= Number(grnData[dStr][cnt].value) || 0;
         });
         const mtdLakhs = mtdVal / 100000;
         const priorLakhs = Number(baselineMap[cnt] !== undefined ? baselineMap[cnt] : (defaultYtdPrior[cnt] || 0));
@@ -2983,7 +2992,9 @@
       const container = document.getElementById("manageListContainerMonths");
       if (!container) return;
       container.innerHTML = "";
-      const records = await getAllMonthRecords();
+      const snapshotMonths = new Set((allDayRecords || []).map(d => getMonthKey(d.date)).filter(Boolean));
+      const allRecords = await getAllMonthRecords();
+      const records = snapshotMonths.size > 0 ? allRecords.filter(r => snapshotMonths.has(r.month)) : allRecords;
       if (!records || records.length === 0) {
         container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No monthly transaction reports uploaded yet.</div>`;
         return;
