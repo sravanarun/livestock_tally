@@ -1305,12 +1305,15 @@
         const savedYtd = await getYtdBaseline(monthKey);
         mRec.archivedYtdBaseline = savedYtd ? { ...savedYtd.baselines } : { ...defaultYtdPrior };
 
-        // 2. Freeze all daily live stock snapshots belonging to this month
+        // 2. Freeze all daily live stock snapshots belonging to this month using the current active mapping
         const daysInMonth = allDayRecords.filter(d => getMonthKey(d.date) === monthKey);
         for (const day of daysInMonth) {
           const resolved = getResolvedDayStock(day.date);
-          if (day.opening && !day.opening.counters && day.opening.rawItems) {
-            day.opening.counters = computeAggregatesFromItems(day.opening.rawItems);
+          if (day.opening && day.opening.rawItems) {
+            day.opening.counters = JSON.parse(JSON.stringify(computeAggregatesFromItems(day.opening.rawItems)));
+          }
+          if (day.closing && day.closing.rawItems) {
+            day.closing.counters = JSON.parse(JSON.stringify(computeAggregatesFromItems(day.closing.rawItems)));
           }
           if (resolved && resolved.closingCounters) {
             day.archivedClosing = {
